@@ -1,19 +1,11 @@
-from .utils import run, require_root
+import os, random, string
 
-def enable_tor():
-    rc, _, err = run(["pgrep", "-x", "tor"])
-    if rc == 0:
-        return {"status": "Tor уже запущен"}
-    rc, out, err = run(["tor", "--daemon"], timeout=30)
-    if rc != 0:
-        return {"error": err}
-    return {"status": "Tor запущен. Используйте: proxychains4 <cmd>"}
-
-def change_mac(interface):
-    require_root()
-    run(["ip", "link", "set", interface, "down"])
-    rc, out, err = run(["macchanger", "-r", interface])
-    run(["ip", "link", "set", interface, "up"])
-    if rc != 0:
-        return {"error": err}
-    return {"status": out.strip()}
+def run_anonymize():
+    d = input("dir (.): ").strip() or "."
+    for f in os.listdir(d):
+        p = os.path.join(d,f)
+        if os.path.isfile(p):
+            n = "anon_"+''.join(random.choices(string.ascii_letters+string.digits,k=12))+".dat"
+            try:
+                os.rename(p, os.path.join(d,n)); print(f"[+] {f} -> {n}")
+            except Exception as e: print(f"[!] {f}: {e}")
