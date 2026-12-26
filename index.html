@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="HYBRID AI — chat interface">
+  <title>HYBRID AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HYBRID AI home">
+        <span class="brand-mark">H</span>
+        <span><strong>HYBRID</strong><small>AI WORKSPACE</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="connection"><i id="status-dot"></i><span id="status-text">Проверка…</span></span>
+        <button class="icon-btn" id="settings-open" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="conversation" aria-label="Переписка">
+        <div class="welcome" id="welcome">
+          <div class="orb">H</div>
+          <p class="eyebrow">YOUR PERSONAL AI SYSTEM</p>
+          <h1>Добро пожаловать в <span>HYBRID AI</span></h1>
+          <p class="welcome-copy">Система управления ИИ. Напиши сообщение, чтобы начать диалог.</p>
+          <div class="welcome-note"><span class="pulse"></span> Ожидание подключения к ядру</div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text"></div>
+      </section>
+
+      <div class="notice" id="notice" hidden>
+        <span id="notice-text"></span>
+        <button id="notice-close" type="button" aria-label="Закрыть уведомление">×</button>
+      </div>
+
+      <form class="composer-wrap" id="composer">
+        <div class="composer">
+          <textarea id="message-input" rows="1" maxlength="8000"
+            placeholder="Напиши сообщение HYBRID AI…" aria-label="Сообщение"></textarea>
+          <button class="send-btn" id="send-btn" type="submit" aria-label="Отправить сообщение">
+            <span>↑</span>
+          </button>
+        </div>
+        <div class="composer-foot">
+          <span>Enter — отправить · Shift + Enter — новая строка</span>
+          <span id="counter">0 / 8000</span>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="settings" id="settings">
+    <form method="dialog" class="settings-head">
+      <div><p class="eyebrow">CONFIGURATION</p><h2>Настройки подключения</h2></div>
+      <button class="icon-btn" value="cancel" aria-label="Закрыть">×</button>
+    </form>
+    <div class="settings-body">
+      <label for="api-url">Адрес Backend</label>
+      <input id="api-url" type="url" inputmode="url" placeholder="http://127.0.0.1:8000">
+      <p class="hint">Например: http://127.0.0.1:8000 или адрес опубликованного сервера.</p>
+      <label for="api-key">API key (необязательно)</label>
+      <input id="api-key" type="password" autocomplete="off" placeholder="Оставь пустым, если не используется">
+      <p class="hint warning">Не вставляй сюда секретный production-ключ: настройки браузера доступны пользователю устройства.</p>
+      <label for="history-limit">Количество сообщений истории</label>
+      <select id="history-limit">
+        <option value="25">25</option><option value="50" selected>50</option><option value="100">100</option><option value="200">200</option>
+      </select>
+      <div class="settings-actions">
+        <button class="secondary-btn" id="reset-user" type="button">Новый профиль чата</button>
+        <button class="primary-btn" id="save-settings" type="button">Сохранить</button>
+      </div>
+      <p class="hint" id="settings-feedback" role="status"></p>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
